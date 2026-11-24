@@ -1,0 +1,5 @@
+*.susz
+*.ndjson*
+gruszka/
+target/
+.DS_Store
