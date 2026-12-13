@@ -1,5 +1,7 @@
 # Vérification locale de la preuve Lean de l'hypothèse de Riemann
 
+> **In English.** Independent, reproducible re-check of Alpöge's Lean proof of the (generalized) Riemann Hypothesis, announced 20 Nov 2026. The exported proof term was accepted by Gruszka, a proof checker with a kernel separate from Lean's, on a personal machine in 3 min 04.5 s. The repository pins the checker commit, verifies the input by SHA-256 before use, and ships the script, the full log and a timestamped receipt. It states what this run establishes (Buzzard's criterion Q4: an independent kernel accepts the term) and what it does not (Q3: that the formal statement matches the mathematical claim). Author: Thomas Suau.
+
 Export Lean de la preuve d'Alpöge (20 novembre 2026) accepté par le checker indépendant Gruszka (noyau séparé de Lean), sur un Mac personnel, en 3 min 04,5 s. Énoncé formalisé : hypothèse de Riemann généralisée aux caractères de Dirichlet. Ce dépôt contient uniquement des faits, des liens officiels, des hashes, des scripts et le reçu.
 
 ## Résultat
@@ -28,7 +30,7 @@ Le terme de preuve exporté est accepté par un noyau indépendant (critère Q4 
 
 ## Reproduire
 
-Prérequis : git, Rust via rustup, ~8 Go d'espace disque libres, 16 Go de RAM au minimum (le run de référence en a utilisé 17 ; celui-ci 13,1).
+Prérequis : macOS (le script utilise `stat -f`, `sysctl`, `sw_vers` et `/usr/bin/time -l`), git, Rust via rustup, ~8 Go d'espace disque libres. Mémoire : prévoir 24 Go. Le run de référence a utilisé 17 Go ; celui-ci 13,1 Go de mémoire résidente, mais une empreinte mémoire de pointe de 23,2 Go (`peak memory footprint` dans le log), donc 16 Go risque de ne pas suffire sans swap.
 
 ```
 bash scripts/verify-rh-gruszka.sh
